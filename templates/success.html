@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Shared Successfully</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        .overlay {
+            background-color: rgba(255, 255, 255, 0.9);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00796b;
+        }
+
+        a.download-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 20px;
+            background-color: #00796b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        a.download-link:hover {
+            background-color: #004d40;
+        }
+
+        img.qr {
+            margin-top: 20px;
+            max-width: 200px;
+            border: 2px solid #b2dfdb;
+            border-radius: 8px;
+        }
+
+        .icon {
+            font-size: 50px;
+            color: #004d40;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="success-box">
+            <div class="icon">✅</div>
+            <h2>File Uploaded Successfully!</h2>
+            <p>Share this private link:</p>
+            <a href="{{ download_url }}" class="download-link">{{ download_url }}</a>
+
+            {% if qr_image %}
+            <h3>Or scan this QR code:</h3>
+            <img src="{{ url_for('static', filename=qr_image) }}" alt="QR Code" class="qr">
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
